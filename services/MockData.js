@@ -1,0 +1,32 @@
+export const MOCK_REVIEWS = [
+  {
+    id: '1',
+    username: 'ana',
+    itemType: 'album',
+    title: 'OK Computer',
+    creator: 'Radiohead',
+    rating: 5,
+    text: 'Obra-prima, ouvi em loop.',
+    likes: 12,
+  },
+  {
+    id: '2',
+    username: 'rui',
+    itemType: 'podcast',
+    title: 'Tecnologia em Português',
+    creator: 'Vários',
+    rating: 4,
+    text: 'Bons episódios, algo longos.',
+    likes: 3,
+  },
+  {
+    id: '3',
+    username: 'bea',
+    itemType: 'artist',
+    title: 'Amália Rodrigues',
+    creator: '',
+    rating: 5,
+    text: 'Insubstituível.',
+    likes: 7,
+  },
+];

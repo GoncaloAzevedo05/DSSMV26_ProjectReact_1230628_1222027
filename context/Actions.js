@@ -1,7 +1,8 @@
 export const LOGIN = 'LOGIN';
 export const LOGOUT = 'LOGOUT';
-export const ADD_ALBUM = 'ADD_ALBUM';
-export const REMOVE_ALBUM = 'REMOVE_ALBUM';
+export const FETCH_REVIEWS_STARTED = 'FETCH_REVIEWS_STARTED';
+export const FETCH_REVIEWS_SUCCESS = 'FETCH_REVIEWS_SUCCESS';
+export const FETCH_REVIEWS_FAILURE = 'FETCH_REVIEWS_FAILURE';
 
 
 export const login = user => ({
@@ -13,12 +14,16 @@ export const logout = () => ({
   type: LOGOUT,
 });
 
-export const addAlbum = title => ({
-  type: ADD_ALBUM,
-  payload: {title},
+export const fetchReviewsStarted = () => ({
+  type: FETCH_REVIEWS_STARTED,
 });
 
-export const removeAlbum = id => ({
-  type: REMOVE_ALBUM,
-  payload: {id},
-})
+export const fetchReviewsSuccess = reviews => ({
+  type: FETCH_REVIEWS_SUCCESS,
+  payload: { data: reviews },
+});
+
+export const fetchReviewsFailure = error => ({
+  type: FETCH_REVIEWS_FAILURE,
+  payload: { error },
+});

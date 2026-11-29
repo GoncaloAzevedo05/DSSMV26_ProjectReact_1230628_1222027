@@ -1,8 +1,8 @@
-import { LOGIN, LOGOUT, ADD_ALBUM, REMOVE_ALBUM } from './Actions';
+import {LOGIN, LOGOUT, FETCH_REVIEWS_STARTED, FETCH_REVIEWS_SUCCESS, FETCH_REVIEWS_FAILURE, } from './Actions';
 
 export const initialState = {
   user: null,
-  reviews: [],
+  reviews: { loading: false, error: null, data: [] },
   lists: [],
   feed: [],
   following: [],
@@ -14,24 +14,34 @@ const reducer = (state, action) => {
     case LOGIN:
       return {
         ...state,
-        user: action.payload.user
+        user: action.payload.user,
       };
     case LOGOUT:
       return {
-        ...initialState
+        ...initialState,
       };
-    case ADD_ALBUM:
+    case FETCH_REVIEWS_STARTED:
       return {
         ...state,
-        toListen: [
-          ...state.toListen,
-          { id: Date.now().toString(), title: action.payload.title }
-        ],
+        reviews: { ...state.reviews, loading: true, error: null },
       };
-    case REMOVE_ALBUM:
+    case FETCH_REVIEWS_SUCCESS:
       return {
         ...state,
-        toListen: state.toListen.filter(item => item.id !== action.payload.id),
+        reviews: {
+          loading: false,
+          error: null,
+          data: [...action.payload.data],
+        },
+      };
+    case FETCH_REVIEWS_FAILURE:
+      return {
+        ...state,
+        reviews: {
+          ...state.reviews,
+          loading: false,
+          error: action.payload.error,
+        },
       };
     default:
       return state;
