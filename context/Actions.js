@@ -3,6 +3,16 @@ export const LOGOUT = 'LOGOUT';
 export const FETCH_REVIEWS_STARTED = 'FETCH_REVIEWS_STARTED';
 export const FETCH_REVIEWS_SUCCESS = 'FETCH_REVIEWS_SUCCESS';
 export const FETCH_REVIEWS_FAILURE = 'FETCH_REVIEWS_FAILURE';
+export const AUTH_STARTED = 'AUTH_STARTED';
+export const AUTH_FAILURE = 'AUTH_FAILURE';
+export const AUTH_READY = 'AUTH_READY';
+
+export const authStarted = () => ({ type: AUTH_STARTED });
+export const authFailure = error => ({
+  type: AUTH_FAILURE,
+  payload: { error },
+});
+export const authReady = () => ({ type: AUTH_READY });
 
 export const SEARCH_ITEMS_STARTED = 'SEARCH_ITEMS_STARTED';
 export const SEARCH_ITEMS_SUCCESS = 'SEARCH_ITEMS_SUCCESS';

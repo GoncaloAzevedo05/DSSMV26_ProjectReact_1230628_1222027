@@ -51,7 +51,7 @@ const icon = emoji => () => <Text style={{ fontSize: 20 }}>{emoji}</Text>;
 
 
 
-export default function StackNavigator() {
+export default function TabNavigator() {
     return (
       <NavigationContainer>
         <Tab.Navigator

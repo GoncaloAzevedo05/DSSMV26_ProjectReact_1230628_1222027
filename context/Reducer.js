@@ -10,7 +10,10 @@ import {
   FETCH_PEOPLE_STARTED,
   FETCH_PEOPLE_SUCCESS,
   FETCH_PEOPLE_FAILURE,
-  TOGGLE_FOLLOW
+  TOGGLE_FOLLOW,
+  AUTH_STARTED,
+  AUTH_FAILURE,
+  AUTH_READY,
 } from './Actions';
 
 export const initialState = {
@@ -22,6 +25,7 @@ export const initialState = {
   feed: [],
   following: [],
   toListen: [],
+  auth: { loading: false, error: null, initializing: true },
 };
 
 const reducer = (state, action) => {
@@ -30,11 +34,22 @@ const reducer = (state, action) => {
       return {
         ...state,
         user: action.payload.user,
+        auth: { ...state.auth, loading: false, error: null },
       };
     case LOGOUT:
       return {
         ...initialState,
+        auth: { loading: false, error: null, initializing: false },
       };
+    case AUTH_STARTED:
+      return { ...state, auth: { ...state.auth, loading: true, error: null } };
+    case AUTH_FAILURE:
+      return {
+        ...state,
+        auth: { ...state.auth, loading: false, error: action.payload.error },
+      };
+    case AUTH_READY:
+      return { ...state, auth: { ...state.auth, initializing: false } };
     case FETCH_REVIEWS_STARTED:
       return {
         ...state,

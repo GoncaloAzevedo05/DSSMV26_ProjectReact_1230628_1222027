@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { Provider } from './AppContext';
 import reducer, { initialState } from './Reducer';
+import { restoreSession } from '../services/AuthService';
 
 class AppProvider extends Component {
   constructor(props) {
@@ -16,6 +17,9 @@ class AppProvider extends Component {
         {this.props.children}
       </Provider>
     );
+  }
+  componentDidMount() {
+    restoreSession(this.dispatch);
   }
 }
 

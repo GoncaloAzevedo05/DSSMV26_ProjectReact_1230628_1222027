@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import AppProvider from './context/AppProvider';
-import AppNavigator from './navigation/StackNavigator';
+import AppNavigator from './navigation/TabNavigator';
 
 class App extends Component {
   render() {
